@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "itrackcycle",
+    "itrackcycle-hosting": "itrackcycle"
+  },
+  "targets": {},
+  "etags": {}
+}

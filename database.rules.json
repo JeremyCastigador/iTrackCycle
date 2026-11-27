@@ -1,0 +1,116 @@
+{
+  "rules": {
+    "drivers": {
+      ".read": "auth != null && root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || (root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true))",
+        ".write": "auth != null && ((auth.uid === $uid && !data.exists()) || (root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true))",
+        "uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === $uid"
+        },
+        "role": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === 'driver'"
+        },
+        "firstName": { ".write": "auth != null && auth.uid === $uid" },
+        "lastName": { ".write": "auth != null && auth.uid === $uid" },
+        "email": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === auth.token.email"
+        },
+        "phoneNumber": { ".write": "auth != null && auth.uid === $uid" },
+        "birthday": { ".write": "auth != null && auth.uid === $uid" },
+        "todaId": { ".write": "auth != null && auth.uid === $uid" },
+        "location": { ".write": "auth != null && auth.uid === $uid" },
+        "profileImage": { ".write": "auth != null && auth.uid === $uid" },
+        "cloudinaryPublicId": { ".write": "auth != null && auth.uid === $uid" },
+        "updatedAt": { ".write": "auth != null && auth.uid === $uid" },
+        "isActive": {
+          ".write": "auth != null && root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true"
+        }
+      }
+    },
+    "vehicles": {
+      ".read": "auth != null && root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || (root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true))",
+        "$vehicleId": {
+          ".write": "auth != null && ((auth.uid === $uid && root.child('drivers').child($uid).child('isActive').val() !== false) || (root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true))",
+          ".validate": "auth != null && newData.hasChildren(['verificationStatus']) && (newData.child('verificationStatus').val() === 'pending' || newData.child('verificationStatus').val() === 'verified' || newData.child('verificationStatus').val() === 'rejected') && ((root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true) || (newData.hasChildren(['plateProofUrl', 'bodyNumberProofUrl']) && newData.child('plateProofUrl').isString() && newData.child('plateProofUrl').val() !== '' && newData.child('bodyNumberProofUrl').isString() && newData.child('bodyNumberProofUrl').val() !== '' && (newData.child('verificationStatus').val() === 'pending' || (data.child('verificationStatus').val() === 'verified' && newData.child('verificationStatus').val() === 'verified' && newData.child('plateNumber').val() === data.child('plateNumber').val() && newData.child('bodyNumber').val() === data.child('bodyNumber').val() && newData.child('plateProofUrl').val() === data.child('plateProofUrl').val() && newData.child('bodyNumberProofUrl').val() === data.child('bodyNumberProofUrl').val()))))",
+          "verificationStatus": {
+            ".validate": "auth != null && ((root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true) || newData.val() === 'pending' || (data.val() === 'verified' && newData.val() === 'verified'))"
+          },
+          "verificationNote": {
+            ".validate": "auth != null && ((root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true) || newData.val() === data.val() || (!data.exists() && newData.val() === ''))"
+          },
+          "verifiedAt": {
+            ".validate": "auth != null && ((root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true) || newData.val() === data.val() || (!data.exists() && newData.val() === 0))"
+          },
+          "reviewedBy": {
+            ".validate": "auth != null && ((root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true) || newData.val() === data.val() || (!data.exists() && newData.val() === ''))"
+          }
+        }
+      }
+    },
+    "earnings": {
+      ".read": "auth != null && root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && root.child('drivers').child($uid).child('isActive').val() !== false"
+      }
+    },
+    "expenses": {
+      ".read": "auth != null && root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && root.child('drivers').child($uid).child('isActive').val() !== false"
+      }
+    },
+    "fuelRecords": {
+      ".read": "auth != null && root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && root.child('drivers').child($uid).child('isActive').val() !== false"
+      }
+    },
+    "dailySummaries": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && root.child('drivers').child($uid).child('isActive').val() !== false"
+      }
+    },
+    "userSettings": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "notifications": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && ((auth.uid === $uid && root.child('drivers').child($uid).child('isActive').val() !== false) || (root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true))"
+      }
+    },
+    "announcements": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('adminUsers').child(auth.uid).child('role').val() === 'admin' && root.child('adminUsers').child(auth.uid).child('isActive').val() === true"
+    },
+    "announcementReads": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "adminUsers": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "todas": {
+      ".read": "auth != null",
+      ".write": false
+    }
+  }
+}

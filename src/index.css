@@ -1,0 +1,86 @@
+:root {
+  --font-family: "Nunito", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-size-display: 36px;
+  --font-size-h1: 30px;
+  --font-size-h2: 24px;
+  --font-size-h3: 20px;
+  --font-size-h4: 18px;
+  --font-size-body-large: 16px;
+  --font-size-body: 14px;
+  --font-size-body-small: 13px;
+  --font-size-caption: 12px;
+  --font-size-label: 11px;
+  font-family:
+    var(--font-family);
+  color: #172033;
+  background: #f5f7fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-navy: #0d1b46;
+  --color-secondary: #163a70;
+  --color-white: #ffffff;
+  --color-background: #f5f7fc;
+  --color-border: #dce4f0;
+  --color-muted: #64748b;
+  --color-text: #3d4a5f;
+  --color-text-strong: #172033;
+  --color-success: #16a36a;
+  --color-warning: #d99118;
+  --color-error: #b92335;
+
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--color-background);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled) {
+  transition: filter 140ms ease;
+}
+
+button:not(:disabled):active {
+  filter: brightness(0.94);
+}
+
+input,
+select,
+textarea {
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+::selection {
+  color: #fff;
+  background: var(--color-secondary);
+}
